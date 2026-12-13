@@ -27,6 +27,8 @@ pub struct Segment {
     original_icon: Image,
     original_icon_path: String,
     last_subsplit_icon: Image,
+    original_last_subsplit_icon: Image,
+    original_last_subsplit_icon_path: String,
     best_segment_time: Time,
     split_time: Time,
     segment_history: SegmentHistory,
@@ -110,6 +112,33 @@ impl Segment {
     #[inline]
     pub fn set_last_subsplit_icon(&mut self, image: Image) {
         self.last_subsplit_icon = image;
+    }
+
+    /// Accesses the original last subsplit icon of the segment.
+    #[inline]
+    pub const fn original_last_subsplit_icon(&self) -> &Image {
+        &self.original_last_subsplit_icon
+    }
+
+    /// Sets the original last subsplit icon of the segment.
+    #[inline]
+    pub fn set_original_last_subsplit_icon(&mut self, image: Image) {
+        self.original_last_subsplit_icon = image;
+    }
+
+    /// Accesses the original last subsplit icon's Windows file path.
+    #[inline]
+    pub fn original_last_subsplit_icon_path(&self) -> &str {
+        &self.original_last_subsplit_icon_path
+    }
+
+    /// Sets the original last subsplit icon's Windows file path.
+    #[inline]
+    pub fn set_original_last_subsplit_icon_path<S>(&mut self, path: S)
+    where
+        S: PopulateString,
+    {
+        path.populate(&mut self.original_last_subsplit_icon_path);
     }
 
     /// Grants mutable access to the comparison times stored in the Segment.

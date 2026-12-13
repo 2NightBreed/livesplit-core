@@ -296,6 +296,21 @@ pub fn save_run<W: fmt::Write>(run: &Run, writer: W) -> fmt::Result {
                         image_buf,
                     )?;
                 }
+                if !segment.original_last_subsplit_icon_path().is_empty() {
+                    writer.tag_with_text_content(
+                        "OriginalLastSubsplitIconPath",
+                        NO_ATTRIBUTES,
+                        segment.original_last_subsplit_icon_path(),
+                    )?;
+                } else {
+                    image(
+                        writer,
+                        "OriginalLastSubsplitIcon",
+                        segment.original_last_subsplit_icon(),
+                        base64_buf,
+                        image_buf,
+                    )?;
+                }
 
                 scoped_iter(
                     writer,

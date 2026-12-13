@@ -287,6 +287,10 @@ fn parse_segment(
         "LastSubsplitIcon" => image(reader, image_buf, |i| {
             segment.set_last_subsplit_icon(Image::new(i.into(), Image::ICON))
         }),
+        "OriginalLastSubsplitIcon" => image(reader, image_buf, |i| {
+            segment.set_original_last_subsplit_icon(Image::new(i.into(), Image::ICON))
+        }),
+        "OriginalLastSubsplitIconPath" => text(reader, |t| segment.set_original_last_subsplit_icon_path(t)),
         "SplitTimes" => {
             if version >= Version(1, 3, 0, 0) {
                 parse_children(reader, |reader, tag, attributes| -> Result<()> {
