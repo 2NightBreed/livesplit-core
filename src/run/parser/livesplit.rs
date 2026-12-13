@@ -280,6 +280,10 @@ fn parse_segment(
         "Icon" => image(reader, image_buf, |i| {
             segment.set_icon(Image::new(i.into(), Image::ICON))
         }),
+        "OriginalIcon" => image(reader, image_buf, |i| {
+            segment.set_original_icon(Image::new(i.into(), Image::ICON))
+        }),
+        "OriginalIconPath" => text(reader, |t| segment.set_original_icon_path(t)),
         "LastSubsplitIcon" => image(reader, image_buf, |i| {
             segment.set_last_subsplit_icon(Image::new(i.into(), Image::ICON))
         }),

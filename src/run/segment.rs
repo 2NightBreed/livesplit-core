@@ -24,6 +24,8 @@ use crate::{
 pub struct Segment {
     name: String,
     icon: Image,
+    original_icon: Image,
+    original_icon_path: String,
     last_subsplit_icon: Image,
     best_segment_time: Time,
     split_time: Time,
@@ -69,6 +71,33 @@ impl Segment {
     #[inline]
     pub fn set_icon(&mut self, image: Image) {
         self.icon = image;
+    }
+
+    /// Accesses the original icon of the segment.
+    #[inline]
+    pub const fn original_icon(&self) -> &Image {
+        &self.original_icon
+    }
+
+    /// Sets the original icon of the segment.
+    #[inline]
+    pub fn set_original_icon(&mut self, image: Image) {
+        self.original_icon = image;
+    }
+
+    /// Accesses the original icon's Windows file path.
+    #[inline]
+    pub fn original_icon_path(&self) -> &str {
+        &self.original_icon_path
+    }
+
+    /// Sets the original icon's Windows file path.
+    #[inline]
+    pub fn set_original_icon_path<S>(&mut self, path: S)
+    where
+        S: PopulateString,
+    {
+        path.populate(&mut self.original_icon_path);
     }
 
     /// Accesses the last subsplit icon of the segment.

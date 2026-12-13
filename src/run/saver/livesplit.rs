@@ -281,6 +281,21 @@ pub fn save_run<W: fmt::Write>(run: &Run, writer: W) -> fmt::Result {
                     base64_buf,
                     image_buf,
                 )?;
+                if !segment.original_icon_path().is_empty() {
+                    writer.tag_with_text_content(
+                        "OriginalIconPath",
+                        NO_ATTRIBUTES,
+                        segment.original_icon_path(),
+                    )?;
+                } else {
+                    image(
+                        writer,
+                        "OriginalIcon",
+                        segment.original_icon(),
+                        base64_buf,
+                        image_buf,
+                    )?;
+                }
 
                 scoped_iter(
                     writer,

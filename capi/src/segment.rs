@@ -41,6 +41,25 @@ pub extern "C" fn Segment_icon_len(this: &Segment) -> usize {
     this.icon().data().len()
 }
 
+/// Accesses the original segment icon's data. If there is no original segment
+/// icon, this returns an empty buffer.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn Segment_original_icon_ptr(this: &Segment) -> *const u8 {
+    this.original_icon().data().as_ptr()
+}
+
+/// Accesses the amount of bytes the original segment icon's data takes up.
+#[unsafe(no_mangle)]
+pub extern "C" fn Segment_original_icon_len(this: &Segment) -> usize {
+    this.original_icon().data().len()
+}
+
+/// Accesses the original segment icon's Windows file path.
+#[unsafe(no_mangle)]
+pub extern "C" fn Segment_original_icon_path(this: &Segment) -> *const c_char {
+    output_str(this.original_icon_path())
+}
+
 /// Accesses the last subsplit icon's data. If there is no last subsplit icon,
 /// this returns an empty buffer.
 #[unsafe(no_mangle)]
